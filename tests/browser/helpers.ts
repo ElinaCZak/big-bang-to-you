@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { chromium, type Browser, type BrowserContextOptions, type Page } from 'playwright-core';
 import { afterAll, beforeAll, inject } from 'vitest';
 
-export const PAGES = ['index', 'solar-system', 'about', 'sources', 'accessibility', 'privacy'];
+export const PAGES = ['index', 'stars', 'solar-system', 'about', 'sources', 'accessibility', 'privacy'];
 
 /** Uses the copy of Chrome already on the computer, so there is no browser to download. */
 export function useBrowser() {

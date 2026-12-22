@@ -6,6 +6,8 @@
   "license": "MIT",
   "type": "module",
   "devDependencies": {
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
     "@types/node": "^26.6.12",
     "@types/three": "^0.188.0",
     "axe-core": "^4.14.1",
@@ -27,6 +29,8 @@
     "check:release": "node scripts/check-release.mjs"
   },
   "dependencies": {
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
     "three": "^0.188.0"
   }
 }

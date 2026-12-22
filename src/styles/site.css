@@ -61,7 +61,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .home { display: grid; gap: 4.5rem; padding-block: 3rem 5rem; }
 .home > *, .home > section > * { min-width: 0; }
 .home > section { display: grid; gap: 1rem; }
-.home > section > p, .home details > p { max-width: var(--measure); }
+.home > section > p, .home > section > .equation, .home details > p { max-width: var(--measure); }
 .intro { display: grid; gap: 1rem; }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; }
 summary { cursor: pointer; padding-block: 0.5rem; width: fit-content; }
@@ -186,6 +186,57 @@ details > * + * { margin-top: 0.75rem; }
 .fig-text { fill: var(--text); font: 400 15px var(--sans); }
 .fig-symbol { font: italic 400 19px var(--serif); }
 
+/* Stars */
+.star-inputs, .star-cards, .chart-pair, .steps, .onion-layout { display: grid; gap: 1.5rem 2.5rem; }
+.star-inputs > *, .star-cards > *, .chart-pair > *, .steps > *, .onion-layout > * { min-width: 0; }
+.star-input { border: 1px solid var(--rule); margin: 0; padding: 0.75rem 1rem 1rem; display: grid; gap: 0.75rem; align-content: start; }
+.star-input legend { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.4rem; margin-left: -0.4rem; font: 600 1.15rem/1.3 var(--serif); }
+.field input[type='range'] { width: 100%; padding: 0; border: 0; accent-color: var(--text); }
+.field input[type='number'] { width: 9rem; }
+.star-key { width: 14px; height: 14px; forced-color-adjust: none; }
+.star-key-a { background: #4f8fd6; border-radius: 50%; }
+.star-key-b { background: #c9780f; }
+.compare { display: grid; gap: 1rem; border-block: 1px solid var(--rule); padding-block: 1.25rem; }
+#lifetime-bars { display: grid; gap: 0.9rem; }
+.true-row { display: grid; gap: 0.3rem; }
+.true-track { background: var(--raised); height: 1.5rem; }
+.true-bar { height: 100%; min-width: 1px; forced-color-adjust: none; }
+.star-card { display: grid; gap: 0.75rem; align-content: start; border-top: 3px solid var(--text); padding-top: 1rem; }
+.star-title { font-size: 1.5rem; }
+h4 { font: 600 1rem/1.4 var(--sans); margin: 0.75rem 0 0; }
+.life { height: 1.5rem; }
+.life > div { flex: 1 1 0; width: 0; min-width: 1px; forced-color-adjust: none; }
+.life-hydrogen { background: #7d848d; }
+.life-helium { background: #ecebe6; }
+.life-rest { background: repeating-linear-gradient(135deg, #a9aeb5 0 3px, #0c0d0f 3px 6px); }
+.chart-pair figure, #iron-title ~ figure, .onion-layout figure { margin: 0; display: grid; gap: 0.6rem; align-content: start; }
+figcaption { color: var(--muted); font-size: 0.95rem; max-width: var(--measure); }
+.chart { min-width: 0; overflow: hidden; min-height: 280px; } /* the height of the charts, so nothing jumps when they appear */
+#binding-chart { min-height: 340px; }
+.chart svg { display: block; }
+.chart-text { fill: var(--muted); font: 400 13px var(--sans); }
+.chart-strong { fill: var(--text); font-weight: 600; font-size: 15px; }
+.chart-stalk { stroke: var(--muted); }
+.chart-grid { stroke: var(--rule); }
+.chart-line { stroke: var(--text); stroke-width: 2; fill: none; }
+.chart-dashed { stroke-dasharray: 5 5; stroke: var(--muted); }
+.chart-mark { stroke: var(--ground); stroke-width: 2; }
+.chart-dot { fill: var(--link); stroke: var(--ground); stroke-width: 1.5; }
+.chart-read { min-height: 1.6em; font-weight: 600; }
+.steps ol { padding-left: 1.3rem; display: grid; gap: 0.4rem; }
+.steps > div { display: grid; gap: 0.6rem; align-content: start; border-top: 1px solid var(--rule); padding-top: 0.9rem; max-width: var(--measure); }
+.working { display: grid; gap: 0.9rem; }
+#working { max-width: 60rem; }
+#working th, #working td { padding-right: 0.75rem; }
+#mass-table td, #reaction-table td.num, #law-table td, #shell-table td.num { white-space: nowrap; }
+.limits { padding-left: 1.3rem; display: grid; gap: 0.4rem; max-width: var(--measure); }
+.onion { width: 100%; max-width: 32rem; display: block; }
+.onion-ring { stroke: var(--ground); stroke-width: 1.5; }
+.onion g { cursor: pointer; }
+.onion-number { font: 600 15px var(--mono); pointer-events: none; }
+.onion-selected { fill: none; stroke: var(--text); stroke-width: 3; pointer-events: none; }
+.onion { forced-color-adjust: none; }
+
 /* Data tables */
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 0.97rem; }
@@ -223,10 +274,12 @@ th { font-weight: 600; }
 .facts-long dt { color: var(--muted); }
 
 @media (min-width: 48rem) {
+  .star-inputs, .star-cards, .chart-pair, .steps { grid-template-columns: 1fr 1fr; }
   .certainty { grid-template-columns: repeat(3, 1fr); }
   .timeline-labels { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 60rem) {
+  .onion-layout { grid-template-columns: 32rem minmax(0, 1fr); }
   .kepler { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); }
 }
 @media (min-width: 74rem) {

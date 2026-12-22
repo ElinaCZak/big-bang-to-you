@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PROCESS_KEYS, PROCESSES } from '../../src/data/processes';
+import { SHELL_COLOURS } from '../../src/ui/stars/onion';
 
 type Vec = [number, number, number];
 const toLinear = (hex: string): Vec =>
@@ -67,4 +68,8 @@ describe('colour', () => {
   it('no two processes share a pattern', () => {
     expect(new Set(PROCESS_KEYS.map((k) => PROCESSES[k].pattern)).size).toBe(PROCESS_KEYS.length);
   });
+});
+
+it('the numbers on the layers of a massive star are readable', () => {
+  for (const [fill, number] of SHELL_COLOURS) expect(contrast(fill, number), fill).toBeGreaterThan(4.5);
 });

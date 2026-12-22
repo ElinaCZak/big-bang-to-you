@@ -2,7 +2,7 @@ import { BODY, REFERENCE_BODY_GRAMS } from '../data/body';
 import type { ElementRecord } from '../data/elements';
 import { originShares, specialOrigin } from '../data/origins';
 import { worldsWith } from '../data/planets';
-import { PROCESSES, SPECIAL_ORIGINS } from '../data/processes';
+import { PROCESSES, SPECIAL_ORIGINS, type ProcessKey } from '../data/processes';
 import { source } from '../data/sources';
 import { NOTES, R_PROCESS_NOTE, STATUS_LABEL, type Note } from '../data/stories';
 import { gramsToAtoms } from '../science/units';
@@ -28,6 +28,12 @@ export function noteBlock(note: Note): HTMLElement {
     citations(note.sources));
 }
 
+/** Comparisons on the stars page that show how each kind of star works. */
+const STAR_PAGES: Partial<Record<ProcessKey, readonly [href: string, text: string]>> = {
+  lowMassStar: ['./stars.html#1,3', 'See how low-mass stars live and what they make'],
+  massiveStar: ['./stars.html#1,20', 'See how massive stars live and what they make'],
+};
+
 function originSection(element: ElementRecord): HTMLElement {
   const section = h('section', {}, h('h3', {}, 'Where it was made'));
   const special = specialOrigin(element.z);
@@ -43,7 +49,7 @@ function originSection(element: ElementRecord): HTMLElement {
     const p = PROCESSES[s.process];
     list.append(h('li', {}, swatch(s.process),
       h('span', { class: 'share-name' }, p.label), h('span', { class: 'num' }, wholePercent(s.percent, s.exact)),
-      h('p', {}, p.summary)));
+      h('p', {}, p.summary, ...(STAR_PAGES[s.process] ? [' ', h('a', { href: STAR_PAGES[s.process]![0] }, STAR_PAGES[s.process]![1]), '.'] : []))));
   }
   section.append(list, h('p', { class: 'fine' }, 'Shares are approximate, measured from the areas in Johnson’s chart.'),
     citations(['johnsonChart', ...new Set(shares.flatMap((s) => PROCESSES[s.process].sources))]));

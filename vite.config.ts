@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import katex from 'katex';
 import { defineConfig, type Plugin } from 'vite';
 
-const PAGES = { index: 'Periodic table', 'solar-system': 'Solar system', about: 'About and limitations', sources: 'Sources', accessibility: 'Accessibility', privacy: 'Privacy' };
+const PAGES = { index: 'Periodic table', stars: 'Stars', 'solar-system': 'Solar system', about: 'About and limitations', sources: 'Sources', accessibility: 'Accessibility', privacy: 'Privacy' };
 
 /** Puts the same head, header and footer on every page, at build time. */
 function shell(): Plugin {

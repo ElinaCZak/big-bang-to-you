@@ -1,5 +1,30 @@
 # Development log
 
+## 22 December 2026: Stage 2, stars as furnaces
+
+**Built**
+- A page that compares two stars of any mass from 0.1 to 100 solar masses: lifetime, brightness, fuels, ending and the elements they make.
+- Fusion in plain language, a worked E = mc² calculation for eight reactions, the binding energy curve, and a cross-section of a massive star.
+- Links both ways between stars and the periodic table.
+
+**Learned**
+- A star of 20 solar masses burns its hydrogen about a thousand times faster than the Sun, because brightness rises much faster than mass.
+- Of all the energy between hydrogen and iron, 80% comes from the first step. That is one reason why the later stages are so short. The other is that neutrinos carry most of the energy away.
+- The textbook estimate, mass divided by brightness, is about three times too short at 20 solar masses. Heavy stars have stirred centres and can use more of their hydrogen.
+- There is no single mass above which stars become black holes. In recent models, stars that explode and stars that fail are mixed together.
+- The iron core becomes the neutron star. Most of the iron a supernova throws out is made by the explosion, as nickel-56.
+
+**Decisions**
+- Built before Stage 1 at the owner's request. Nothing here depends on Stage 1.
+- The layers are a flat cross-section, not 3D: a solid ball would hide them.
+- Above 31 solar masses the brightness formula continues with the slope of the computer models. Extending it unchanged would make a star of 100 solar masses about four times too bright.
+- D3 (ISC licence) provides the scales and lines of the charts. They are drawn as our own SVG.
+
+**Checks**
+- 168 tests pass. axe-core reports nothing on the new page, including with a very light star and with an error showing, at desktop and phone widths.
+- Lighthouse, run locally on all seven pages: 100 for accessibility, best practices and SEO everywhere. Performance is 98 on the stars and solar system pages and 100 on the others.
+- Every source link opened except the archived copy of Johnson's chart, which again refused the automated check (HTTP 429).
+
 ## 21 December 2026: Stage 5 released
 
 - The README now documents the Kepler solver tests and the comparison with JPL Horizons, with the measured error for each world. The largest error for a planet is Saturn's, 0.16 degrees.

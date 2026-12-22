@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<!--head-->
+<title>Stars as furnaces | From the Big Bang to You</title>
+<meta name="description" content="Set a star’s mass and see how long it lives, how bright it is, which elements it makes and how it ends. Then see why fusion stops at iron.">
+<script type="module" src="./src/stars.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main" class="home" tabindex="-1">
+<div class="intro">
+<h1>Stars as furnaces</h1>
+<p class="lead">A star is a ball of gas that shines by joining light nuclei into heavier ones. One number, its mass at birth, decides most of its life: how bright it is, how long it lasts, what it makes and how it ends.</p>
+</div>
+
+<section aria-labelledby="choose-title">
+<h2 id="choose-title">Compare two stars</h2>
+<p>Masses are in solar masses: 1 is the mass of the Sun. The sliders move in equal multiples, so the step from 1 to 10 is as wide as the step from 10 to 100.</p>
+<div class="star-inputs">
+<fieldset class="star-input" data-star="0"><legend><span class="star-key star-key-a" aria-hidden="true"></span>Star A</legend>
+<label class="field">Mass slider <input type="range" min="-1" max="2" step="0.01"></label>
+<label class="field">Mass, 0.1 to 100 <input type="number" min="0.1" max="100" step="any" inputmode="decimal" aria-describedby="error-a"></label>
+<p class="field-error" id="error-a" role="alert"></p>
+</fieldset>
+<fieldset class="star-input" data-star="1"><legend><span class="star-key star-key-b" aria-hidden="true"></span>Star B</legend>
+<label class="field">Mass slider <input type="range" min="-1" max="2" step="0.01"></label>
+<label class="field">Mass, 0.1 to 100 <input type="number" min="0.1" max="100" step="any" inputmode="decimal" aria-describedby="error-b"></label>
+<p class="field-error" id="error-b" role="alert"></p>
+</fieldset>
+</div>
+<div class="compare">
+<h3>Time spent burning hydrogen, to the same scale</h3>
+<div id="lifetime-bars"></div>
+<p id="lifetime-words" class="lead"></p>
+</div>
+<div class="star-cards">
+<section id="card-a" class="star-card" aria-label="Star A"></section>
+<section id="card-b" class="star-card" aria-label="Star B"></section>
+</div>
+<p id="announcer" class="visually-hidden" role="status"></p>
+</section>
+
+<section aria-labelledby="mass-title">
+<h2 id="mass-title">Why heavy stars die young</h2>
+<p>A heavier star has more fuel. But its weight squeezes the centre harder, which makes it hotter, and fusion speeds up steeply with temperature. It spends its fuel far faster than the extra fuel can make up for.</p>
+<div class="chart-pair">
+<figure>
+<h3>Brightness</h3>
+<div class="chart" id="brightness-chart"></div>
+<figcaption>Compared with the Sun, while burning hydrogen.</figcaption>
+</figure>
+<figure>
+<h3>Years burning hydrogen</h3>
+<div class="chart" id="lifetime-chart"></div>
+<figcaption>About nine-tenths of a massive star’s life, and most of any star’s.</figcaption>
+</figure>
+</div>
+<p class="fine">Each step along an axis multiplies by the same number. The circle is Star A and the square is Star B. Lines are dashed where we go beyond the published range.</p>
+<details><summary>Describe these charts in words</summary><p id="mass-words"></p></details>
+<details><summary>Show the numbers as a table</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Table of brightness and lifetime by mass"><table id="mass-table"></table></div></details>
+<p class="cite">Sources: <a href="https://arxiv.org/abs/1807.02568">Eker and others 2018</a>; <a href="https://arxiv.org/abs/1110.5049">Ekström and others 2012</a>; <a href="https://arxiv.org/abs/astro-ph/9701131">Adams and Laughlin 1997</a></p>
+</section>
+
+<section aria-labelledby="fusion-title">
+<h2 id="fusion-title">How a star makes elements</h2>
+<p>Every nucleus carries positive electric charge, so nuclei push each other away. If they are moving fast enough to get very close, a stronger force that works only at short range pulls them together. Heat is movement, so fusion needs heat. Heavier nuclei carry more charge and need more of it.</p>
+<div class="steps">
+<div><h3>Hydrogen to helium, the direct way</h3>
+<p>This is the proton-proton chain. It powers stars like the Sun, and lighter ones.</p>
+<ol>
+<li>Two hydrogen nuclei (protons) meet, and one turns into a neutron. The pair is heavy hydrogen, or deuterium. This is rare: in the centre of a star like the Sun, a proton waits about 10 billion years on average. That is why the Sun lasts.</li>
+<li>Another proton joins, making helium-3. This happens quickly.</li>
+<li>Two helium-3 nuclei meet, make one helium-4, and give two protons back.</li>
+</ol></div>
+<div><h3>Hydrogen to helium, with carbon’s help</h3>
+<p>This is the CNO cycle, named after carbon, nitrogen and oxygen. It takes over in stars somewhat heavier than the Sun, because it speeds up much more steeply with temperature.</p>
+<ol>
+<li>A carbon nucleus catches four protons, one after another, becoming nitrogen and oxygen on the way.</li>
+<li>At the end it lets go of a complete helium nucleus and is carbon again.</li>
+<li>The slowest step is the one that uses up nitrogen, so nitrogen piles up. Most of the nitrogen in the solar system was made this way.</li>
+</ol>
+<p>It works only if an earlier star has already supplied some carbon.</p></div>
+<div><h3>Helium to carbon</h3>
+<p>This is the triple alpha process. “Alpha” is an old name for a helium nucleus.</p>
+<ol>
+<li>Two helium nuclei join to make beryllium-8, which falls apart after about a tenth of a millionth of a billionth of a second.</li>
+<li>If a third helium nucleus arrives in that instant, the result is carbon-12, which is stable.</li>
+<li>Some carbon then catches a fourth helium nucleus and becomes oxygen-16.</li>
+</ol>
+<p>The Big Bang could not get past this gap at 8 particles. Stars can, because their centres stay dense and hot for millions of years.</p></div>
+<div><h3>Heavier burning, in massive stars only</h3>
+<p>Each time a fuel runs out, the centre shrinks and heats up until the ash of the last stage becomes the next fuel.</p>
+<ol>
+<li>Carbon makes neon and magnesium.</li>
+<li>Neon is broken up by light, and the pieces make oxygen and magnesium.</li>
+<li>Oxygen makes silicon and sulfur.</li>
+<li>Silicon is taken apart and rebuilt into iron and its neighbours.</li>
+</ol></div>
+</div>
+<p class="cite">Sources: <a href="https://arxiv.org/abs/astro-ph/0405568">Ray 2004</a>; <a href="https://arxiv.org/abs/1004.2318">Adelberger and others 2011</a>; <a href="https://arxiv.org/abs/1405.0062">Karakas and Lattanzio 2014</a>; <a href="https://arxiv.org/abs/astro-ph/0601261">Woosley and Janka 2005</a>; <a href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf">Particle Data Group, Big Bang Nucleosynthesis</a></p>
+</section>
+
+<section aria-labelledby="energy-title">
+<h2 id="energy-title">Where the energy comes from</h2>
+<p>Weigh four hydrogen atoms, then weigh the helium atom they become. The helium is lighter, by about 0.7%. The missing mass has left as energy, and Einstein’s equation says how much:</p>
+$$E = mc^2$$
+<p>Here \(m\) is the missing mass and \(c\) is the speed of light. Because \(c^2\) is enormous, a little mass gives a lot of energy. The Sun turns about 4.3 million tonnes of mass into energy every second.</p>
+<fieldset class="choices" id="reactions"><legend>Reaction to work through</legend></fieldset>
+<div id="reaction" class="working"></div>
+<p id="reaction-announcer" class="visually-hidden" role="status"></p>
+<details><summary>Compare all the reactions in a table</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Table of reactions"><table id="reaction-table"></table></div></details>
+<p class="fine">These are masses of whole atoms, electrons included. The electrons balance once positrons are counted: each positron made meets an electron, and both turn into light. Neutrinos carry some of the energy straight out of the star.</p>
+<p class="cite">Sources: <a href="https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt">Atomic Mass Evaluation 2020</a>; <a href="https://physics.nist.gov/cgi-bin/cuu/Value?c">NIST, speed of light</a>; <a href="https://physics.nist.gov/cgi-bin/cuu/Value?ukg">NIST, atomic mass constant</a>; <a href="https://physics.nist.gov/cgi-bin/cuu/Value?e">NIST, elementary charge</a>; <a href="https://arxiv.org/abs/1510.07674">International Astronomical Union, brightness of the Sun</a>; <a href="https://arxiv.org/abs/astro-ph/0405568">Ray 2004</a></p>
+</section>
+
+<section aria-labelledby="iron-title">
+<h2 id="iron-title">Why fusion stops at iron</h2>
+<p>Pulling a nucleus apart takes energy. Share that energy among its particles and you get the binding energy per particle: how tightly the nucleus is held together. Moving to a tighter nucleus releases energy. Moving to a looser one costs energy.</p>
+<figure>
+<h3>Binding energy per particle, in MeV</h3>
+<div class="chart" id="binding-chart"></div>
+<p id="binding-read" class="chart-read"></p>
+<figcaption>Calculated from measured atomic masses. An MeV, a million electron volts, is a very small amount of energy that suits single nuclei. Follow the curve from left to right: each fusion step climbs, but the climb gets gentler and ends near iron.</figcaption>
+</figure>
+<p id="iron-words"></p>
+<p>So a star with an iron core has no fuel left that could hold it up. The highest point is not quite iron: nickel-62 is a hair tighter. These are the same figures as on <a href="./index.html#Fe">iron’s page in the periodic table</a>, which also shows that most of our iron came from exploding white dwarfs, not from the massive stars described here.</p>
+<p>Elements heavier than iron are mostly built another way, by capturing neutrons. Neutrons have no charge, so nothing pushes them away.</p>
+<details><summary>Describe this chart in words</summary><p id="binding-words"></p></details>
+<details><summary>Show the numbers as a table</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Table of binding energies"><table id="binding-table"></table></div></details>
+<p class="cite">Sources: <a href="https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt">Atomic Mass Evaluation 2020</a>; <a href="https://doi.org/10.1119/1.17828">Fewell 1995</a>; <a href="https://arxiv.org/abs/astro-ph/0601261">Woosley and Janka 2005</a>; <a href="https://arxiv.org/abs/astro-ph/0405568">Ray 2004</a></p>
+</section>
+
+<section aria-labelledby="onion-title">
+<h2 id="onion-title">Inside a massive star, just before the end</h2>
+<p>Each fuel burns first in the centre, then in a shell around the ash it left. By the end the star is layered like an onion. This is a star of 15 solar masses, cut through the middle. <span id="onion-chosen"></span></p>
+<fieldset class="choices" id="shells"><legend>Layer, from the outside in</legend></fieldset>
+<div class="onion-layout">
+<figure>
+<div id="onion"></div>
+<figcaption><strong>Not to scale.</strong> The layers are drawn equally thick so that you can see them. In reality the iron core is about the size of Earth and the star is hundreds of times wider than the Sun. If this star were a ball 1 kilometre across, its iron core would be about 1 centimetre across.</figcaption>
+</figure>
+<div id="shell" class="detail"></div>
+</div>
+<p id="shell-announcer" class="visually-hidden" role="status"></p>
+<details><summary>Describe this picture in words</summary><p>Eight layers sit one inside another. From the outside in: outer layers that burn nothing, then shells burning hydrogen, helium, carbon, neon, oxygen and silicon, and a core of iron that burns nothing. Each layer inwards is hotter and holds heavier elements. The real layers are not this tidy: burning stirs them, and some can mix.</p></details>
+<details><summary>Show the layers as a table</summary><div class="table-wrap" tabindex="0" role="region" aria-label="Table of layers"><table id="shell-table"></table></div></details>
+<p class="cite">Sources: <a href="https://arxiv.org/abs/astro-ph/0601261">Woosley and Janka 2005</a>; star’s width from <a href="https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/537/A146">Ekström and others 2012, data tables</a>, and <a href="https://arxiv.org/abs/1510.07674">International Astronomical Union values for the Sun</a></p>
+</section>
+
+<section aria-labelledby="method-title">
+<h2 id="method-title">How brightness and lifetime are estimated</h2>
+<p>A full model of a star tracks pressure, temperature, energy and composition at every depth, for its whole life. That is beyond this project. We use scaling relations instead: simple formulas that astronomers fitted to measured stars and to full models. Both have this shape, where \(M\) is the mass and \(L\) the brightness, compared with the Sun:</p>
+$$L = 10^{\,b}\,M^{\,a}$$
+$$t = 10^{\,d}\,M^{\,c}\ \text{years}$$
+<p>Taking logarithms turns a power into a straight line, \(\log L = a \log M + b\). That is why the charts above are made of straight pieces, and the power is the slope of each piece.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table of formulas"><table id="law-table"></table></div>
+<h3>The quick estimate, and where it fails</h3>
+<p>Fuel grows with \(M\) and is spent at the rate \(L\), so a lifetime should go as</p>
+$$t \propto \frac{M}{L}$$
+<p id="simple-words"></p>
+<h3>What this leaves out</h3>
+<ul class="limits">
+<li>Brightness is a typical value while hydrogen burns. Real stars brighten as they age, and swell enormously afterwards. The formula was fitted to many stars at once, so a star of 1 solar mass comes out at 0.98 times the Sun, not exactly 1.</li>
+<li>The brightness formula covers 0.179 to 31 solar masses. Below that we extend it. Above, we continue it with the slope of the models, because extending it would make a star of 100 solar masses about four times too bright.</li>
+<li>This brightness and the brightness in the computer models can differ by up to about 50%. The lifetimes stay within 9% of those models.</li>
+<li>The lifetime formula covers 1.25 to 60 solar masses. We use the models directly down to 0.8, and their slope above 60. Below 0.8 we join them to a rough published figure for 0.1 solar masses, so those lifetimes are the least certain here.</li>
+<li>The pieces do not meet exactly, so a value can jump by up to about 25% where one ends and the next begins.</li>
+<li>The models are of single stars that do not spin, with the Sun’s mix of elements. Spin, a close companion or a different mix changes both lifetime and ending.</li>
+<li>These models give a star like the Sun 8.5 billion years of hydrogen burning. A common round figure is 10 billion.</li>
+</ul>
+<p class="cite">Sources: <a href="https://arxiv.org/abs/1807.02568">Eker and others 2018</a>; <a href="https://arxiv.org/abs/1110.5049">Ekström and others 2012</a>; <a href="https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=J/A+A/537/A146">their data tables</a>; <a href="https://arxiv.org/abs/astro-ph/9701131">Adams and Laughlin 1997</a>; <a href="https://arxiv.org/abs/1405.0062">Karakas and Lattanzio 2014</a></p>
+</section>
+
+<section aria-labelledby="sure-title">
+<h2 id="sure-title">How sure are we?</h2>
+<dl class="certainty">
+<div><dt>Well established</dt><dd>Stars shine by fusion, and the energy comes from lost mass. Heavier stars are brighter and die sooner. Fusion stops paying near iron. Lighter stars leave white dwarfs, and massive ones collapse.</dd></div>
+<div><dt>Debated</dt><dd>Which massive stars explode, and which become black holes. Recent models find no single dividing mass: stars that explode and stars that fail are mixed together. The exact border between white dwarfs and neutron stars, near 8 to 10 solar masses, is also uncertain.</dd></div>
+<div><dt>Simplified here</dt><dd>Mass alone decides everything on this page. Brightness and lifetime come from fitted formulas, not from a model we ran. The borders at 9, 25 and 40 solar masses come from one study of single stars, and are drawn sharper than they are.</dd></div>
+</dl>
+<p class="cite">Sources: <a href="https://arxiv.org/abs/astro-ph/0212469">Heger and others 2003</a>; <a href="https://arxiv.org/abs/1510.04643">Sukhbold and others 2016</a>; <a href="https://arxiv.org/abs/1405.0062">Karakas and Lattanzio 2014</a>; <a href="https://science.nasa.gov/universe/stars/">NASA, Star Basics</a></p>
+</section>
+</main>
+<!--footer-->
+</body>
+</html>
