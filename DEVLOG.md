@@ -22,6 +22,7 @@
 **Checks before release**
 - 55 tests pass. axe-core reports nothing on any page.
 - Lighthouse, run locally on all five pages: 100 for performance, accessibility, best practices and SEO.
+- The first deployment failed because Pages was not yet enabled for the repository; the tests themselves passed on GitHub.
 
 **Next**
 - Stage 1, the first elements.
