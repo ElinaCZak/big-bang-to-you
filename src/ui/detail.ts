@@ -1,6 +1,7 @@
 import { BODY, REFERENCE_BODY_GRAMS } from '../data/body';
 import type { ElementRecord } from '../data/elements';
 import { originShares, specialOrigin } from '../data/origins';
+import { worldsWith } from '../data/planets';
 import { PROCESSES, SPECIAL_ORIGINS } from '../data/processes';
 import { source } from '../data/sources';
 import { NOTES, R_PROCESS_NOTE, STATUS_LABEL, type Note } from '../data/stories';
@@ -20,7 +21,7 @@ export function citations(keys: readonly string[]): HTMLElement {
   return p;
 }
 
-function noteBlock(note: Note): HTMLElement {
+export function noteBlock(note: Note): HTMLElement {
   return h('div', { class: 'note' },
     h('p', { class: `status status-${note.status}` }, STATUS_LABEL[note.status]),
     h('p', {}, note.text),
@@ -71,6 +72,16 @@ function bodySection(element: ElementRecord): HTMLElement {
   return section;
 }
 
+/** The link onwards: which worlds hold this element. Null if we have figures for none. */
+function solarSystemSection(element: ElementRecord): HTMLElement | null {
+  const worlds = worldsWith(element.symbol);
+  if (worlds.length === 0) return null;
+  return h('section', {}, h('h3', {}, 'Where it ended up'),
+    h('ul', { class: 'worlds' }, ...worlds.map(({ world, text }) =>
+      h('li', {}, h('a', { href: `./solar-system.html#${world.id}` }, world.name), `: ${text}`))),
+    h('p', { class: 'fine' }, 'Approximate, by mass. The figures for giant planets and the Sun cover only the outer layers. Follow a link for sources.'));
+}
+
 export function renderDetail(element: ElementRecord): DocumentFragment {
   const { z, symbol, name, weight } = element;
   const out = document.createDocumentFragment();
@@ -80,6 +91,7 @@ export function renderDetail(element: ElementRecord): DocumentFragment {
       h('p', {}, `${symbol}, number ${z}${weight === null ? '' : `, atomic weight ${weight}`}`))));
   out.append(originSection(element));
   out.append(bodySection(element));
+  out.append(solarSystemSection(element) ?? '');
   return out;
 }
 

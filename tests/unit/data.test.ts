@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BODY, REFERENCE_BODY_GRAMS } from '../../src/data/body';
 import { ELEMENTS, elementBySymbol, gridPosition } from '../../src/data/elements';
+import { WORLDS } from '../../src/data/planets';
 import { mainProcess, originShares, specialOrigin } from '../../src/data/origins';
 import { PROCESS_KEYS, PROCESSES, SPECIAL_ORIGINS } from '../../src/data/processes';
 import { SOURCES } from '../../src/data/sources';
@@ -93,6 +94,8 @@ describe('sources', () => {
       ...Object.values(SPECIAL_ORIGINS).flatMap((s) => s.sources),
       ...Object.values(NOTES).flat().flatMap((n) => n.sources),
       ...R_PROCESS_NOTE.sources,
+      ...WORLDS.flatMap((w) => [w.factSheet, ...w.notes.flatMap((n) => n.sources), ...(w.composition?.sources ?? []), ...(w.composition?.caveat.sources ?? [])]),
+      'jplApprox', 'jplHorizons', 'jplPhysical', 'jplAu', 'factSheets', 'factRings', // cited on the solar system page
       'nbs138', 'ciaaw', 'avogadro', 'johnsonChart',
     ]);
     expect([...cited].sort()).toEqual(Object.keys(SOURCES).sort());

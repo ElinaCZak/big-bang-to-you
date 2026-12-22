@@ -5,8 +5,8 @@ import { PROCESS_KEYS, PROCESSES, SPECIAL_ORIGINS, type ProcessKey } from './dat
 import { bodyByProcess, bodyRows } from './science/composition';
 import { roundToTotal } from './science/rounding';
 import { renderDetail, renderNotes } from './ui/detail';
-import { byId, h } from './ui/dom';
-import { mass, percent, scientific } from './ui/format';
+import { byId, h, headerRow } from './ui/dom';
+import { mass, oneDecimal, percent, scientific } from './ui/format';
 import { installPatterns, stackedBar, swatch } from './ui/patterns';
 import { createPeriodicTable, matches, originSentence, type Filter } from './ui/table';
 
@@ -34,7 +34,12 @@ function show(element: ElementRecord): void {
 }
 
 const fromHash = () => elementBySymbol(decodeURIComponent(location.hash.slice(1)));
-show(fromHash() ?? elementByNumber(26)); // iron: two kinds of explosion, and it is in blood
+const linked = fromHash();
+show(linked ?? elementByNumber(26)); // iron: two kinds of explosion, and it is in blood
+if (linked) { // arriving from a link, such as one on the solar system page: go straight to the story
+  detail.scrollIntoView({ block: 'start' });
+  announcer.textContent = `${linked.name} selected. Its details follow the table.`;
+}
 window.addEventListener('hashchange', () => { const e = fromHash(); if (e) show(e); });
 
 // --- Legend, which also filters ---------------------------------------------------
@@ -74,9 +79,6 @@ viewButton.addEventListener('click', () => {
   viewButton.textContent = showList ? 'Show as periodic table' : 'Show as data table';
 });
 
-const headerRow = (labels: string[]) =>
-  h('thead', {}, h('tr', {}, ...labels.map((label) => h('th', { scope: 'col' }, label))));
-
 function dataTable(): HTMLElement {
   const body = h('tbody');
   for (const e of ELEMENTS) {
@@ -98,7 +100,6 @@ const byMass = bodyByProcess('mass');
 const rounded = (shares: Record<ProcessKey, number>) => roundToTotal(PROCESS_KEYS.map((k) => shares[k]), 100, 1);
 const atomPercents = rounded(byAtoms);
 const massPercents = rounded(byMass);
-const oneDecimal = (v: number) => (v === 0 ? 'under 0.1%' : `${v.toFixed(1)}%`);
 const rows = bodyRows();
 const hydrogen = rows.find((r) => r.element.symbol === 'H');
 

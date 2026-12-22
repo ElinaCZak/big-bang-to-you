@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<!--head-->
+<title>The solar system | From the Big Bang to You</title>
+<meta name="description" content="The Sun, eight planets and two dwarf planets where they really are on any date, what each is made of, and where those elements were made.">
+<script type="module" src="./src/solar-system.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main" class="home" tabindex="-1">
+<div class="intro">
+<h1>The solar system</h1>
+<p class="lead">Atoms made by the Big Bang and by earlier stars ended up in the Sun and the worlds around it. Choose a world to see what it is made of, then follow each element back to where it was made.</p>
+</div>
+
+<section aria-labelledby="view-title">
+<div class="section-head">
+<h2 id="view-title">Where the worlds are</h2>
+<button type="button" class="button" id="view-toggle">Show as flat 2D map</button>
+</div>
+<fieldset class="choices" id="worlds"><legend>World</legend></fieldset>
+<div class="solar">
+<div class="solar-view">
+<div class="solar-settings">
+<fieldset class="choices" id="scale"><legend>Scale</legend>
+<label class="choice"><input type="radio" name="scale" value="visible" checked> Visible scale (not real)</label>
+<label class="choice"><input type="radio" name="scale" value="true"> True scale</label>
+</fieldset>
+<fieldset class="choices" id="framing"><legend>Show</legend>
+<label class="choice"><input type="radio" name="framing" value="system" checked> Everything</label>
+<label class="choice"><input type="radio" name="framing" value="inner"> Inner planets</label>
+<label class="choice"><input type="radio" name="framing" value="close"> <span>Close-up of <span id="close-name">Earth</span></span></label>
+</fieldset>
+</div>
+<div class="stage-frame">
+<div id="stage" class="stage"></div>
+<p id="badge" class="badge"></p>
+</div>
+<div class="solar-buttons">
+<div class="button-row" id="turn" role="group" aria-label="Turn the 3D view">
+<button type="button" class="button" data-turn="left">Turn left</button>
+<button type="button" class="button" data-turn="right">Turn right</button>
+<button type="button" class="button" data-turn="up">Look from higher</button>
+<button type="button" class="button" data-turn="down">Look from lower</button>
+</div>
+<div class="button-row" role="group" aria-label="Zoom">
+<button type="button" class="button" id="zoom-in">Zoom in</button>
+<button type="button" class="button" id="zoom-out">Zoom out</button>
+</div>
+</div>
+<p id="view-help" class="fine"></p>
+<p id="scale-note"></p>
+
+<div class="solar-time">
+<label class="field">Date <input type="date" id="date" min="1800-01-01" max="2049-12-31" aria-describedby="date-note"></label>
+<label class="field">Step <select id="step">
+<option value="1">1 day</option><option value="7">1 week</option><option value="30" selected>30 days</option><option value="365.25">1 year</option>
+</select></label>
+<div class="button-row">
+<button type="button" class="button" id="back">Step back</button>
+<button type="button" class="button" id="forward">Step forward</button>
+<button type="button" class="button" id="play">Play</button>
+<button type="button" class="button" id="today">Today</button>
+</div>
+</div>
+<p id="date-note" class="fine"></p>
+<p id="date-error" class="field-error" role="alert"></p>
+<p id="chosen" class="chosen"></p>
+<details>
+<summary>Describe this view in words</summary>
+<p id="description"></p>
+</details>
+<details id="view-key">
+<summary>How to read this view</summary>
+<ul>
+<li>A hollow ring marks a world that is too small to see at this zoom. The ring is a marker, not the size of the world.</li>
+<li>Names are left out where they would overlap. Zoom in, or choose “Inner planets”, to see more of them.</li>
+<li>The Sun lights the planets from its real direction, so the bright halves face the right way. The night sides are drawn brighter than they are.</li>
+<li>Saturn’s rings, and the tilt of each world, follow published values. Ceres is drawn upright because our sources give no direction for its axis.</li>
+<li>The colours and stripes are made in code to help you tell worlds apart. They are not photographs or measurements, and the worlds are not shown spinning.</li>
+<li>Moons, other asteroids, comets and other rings are left out.</li>
+</ul>
+</details>
+</div>
+<section id="panel" class="detail" aria-labelledby="world-title"></section>
+<div id="history" class="notes"></div>
+</div>
+<p id="announcer" class="visually-hidden" role="status"></p>
+</section>
+
+<section aria-labelledby="numbers-title">
+<h2 id="numbers-title">Every world in numbers</h2>
+<p>The last two columns are calculated for <strong id="table-date"></strong>. Direction is the angle around the Sun, anticlockwise seen from the north, starting from the point where the Sun appears from Earth at the March equinox. One astronomical unit (au) is about the average distance from Earth to the Sun: 149,597,870.7 km.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table of worlds"><table id="numbers"></table></div>
+<p class="fine">Giant planets have no solid surface, so their temperatures are for the level where the pressure is 1 bar, close to air pressure at sea level on Earth. Radius is that of a sphere with the same volume.</p>
+<p class="cite">Sources: <a href="https://nssdc.gsfc.nasa.gov/planetary/planetfact.html">NASA planetary fact sheets</a>; <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">JPL planetary physical parameters</a>; <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL approximate positions</a>; <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a>; <a href="https://ssd.jpl.nasa.gov/astro_par.html">JPL astrodynamic parameters</a></p>
+</section>
+
+<section aria-labelledby="kepler-title">
+<h2 id="kepler-title">How the positions are calculated</h2>
+<div class="kepler">
+<div class="kepler-text">
+<p>Every orbit here is an ellipse with the Sun at one focus, not at the centre. A planet moves faster when it is close to the Sun and slower when it is far away. That makes “where is it on this date?” harder than it sounds.</p>
+<h3>1. A clock angle that is easy</h3>
+<p>Imagine a clock hand that turns once per orbit at a steady speed. Its angle is the mean anomaly, \(M\). It depends only on the date, so we always know it.</p>
+<h3>2. An angle that says where the planet is</h3>
+<p>Draw a circle around the ellipse. The eccentric anomaly, \(E\), is the angle at the centre of that circle which marks the planet’s place, as the picture shows. Johannes Kepler’s equation joins the two angles, where \(e\) says how stretched the ellipse is:</p>
+$$M = E - e\,\sin E$$
+<h3>3. Solving it with Newton’s method</h3>
+<p>We know \(M\) and want \(E\), but no rearrangement gives \(E\) by itself. So we guess, follow the tangent line down to zero, and guess again:</p>
+$$E_{n+1} = E_n - \frac{E_n - e\,\sin E_n - M}{1 - e\,\cos E_n}$$
+<p>Because \(e\) is less than 1, the bottom of the fraction is never zero. Close to the answer, each step roughly doubles the number of correct digits.</p>
+<h3>4. From angle to place</h3>
+<p>\(E\) gives a point in the flat plane of the orbit, where \(a\) is half the length of the ellipse:</p>
+$$x' = a(\cos E - e)$$
+$$y' = a\sqrt{1 - e^2}\,\sin E$$
+<p>Three rotation matrices then turn that plane to its real tilt and direction in space:</p>
+$$\mathbf{r} = R_z(\Omega)\, R_x(i)\, R_z(\omega) \begin{pmatrix} x' \\ y' \\ 0 \end{pmatrix}$$
+</div>
+<div class="kepler-side">
+<figure>
+<div id="kepler-figure"></div>
+<figcaption>The steady clock hand points to <i>M</i> while the planet’s own angle is <i>E</i>. The small dots are 16 positions at equal steps of time: they spread out near the Sun, where the planet moves fastest. This ellipse is drawn with <i>e</i> = 0.5, more stretched than any orbit on this page, so that the difference shows.</figcaption>
+</figure>
+<h3 id="worked-title">Worked example: <span id="worked-name"></span></h3>
+<p id="worked-intro"></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Steps of Newton’s method"><table id="worked"></table></div>
+<p id="worked-result"></p>
+</div>
+</div>
+<p class="cite">Source: <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL, Approximate Positions of the Planets</a></p>
+</section>
+
+<section aria-labelledby="sure-title">
+<h2 id="sure-title">How sure are we?</h2>
+<dl class="certainty">
+<div><dt>Well established</dt><dd>The orbits, masses, sizes and periods. The planets formed from a disc of gas and dust around the young Sun, about 4.5 billion years ago.</dd></div>
+<div><dt>Debated</dt><dd>What lies deep inside the planets, why Mercury has so much iron, exactly how the Moon formed, and what tipped Uranus on its side.</dd></div>
+<div><dt>Simplified here</dt><dd>Positions of the planets are within a quarter of a degree of JPL’s own for the six dates we tested, from 1801 to 2049. Ceres and Pluto use one fixed ellipse, which ignores the pull of the planets. In our tests they were within 2 degrees from 1969 to 2049, but Ceres was 8 degrees off in 1801.</dd></div>
+</dl>
+<p class="cite">Sources: <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL approximate positions</a>; <a href="https://ssd.jpl.nasa.gov/horizons/">JPL Horizons</a>; <a href="https://science.nasa.gov/earth/facts/">NASA, Facts About Earth</a>. For each debate, see the panel of that world.</p>
+</section>
+</main>
+<!--footer-->
+</body>
+</html>

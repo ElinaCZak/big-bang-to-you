@@ -25,3 +25,6 @@ export function byId<T extends HTMLElement>(id: string): T {
   if (!el) throw new Error(`Missing #${id}`);
   return el as T;
 }
+
+export const headerRow = (labels: readonly string[]): HTMLElement =>
+  h('thead', {}, h('tr', {}, ...labels.map((label) => h('th', { scope: 'col' }, label))));

@@ -1,12 +1,16 @@
+import { readFileSync } from 'node:fs';
 import { chromium, type Browser, type BrowserContextOptions, type Page } from 'playwright-core';
 import { afterAll, beforeAll, inject } from 'vitest';
 
-export const PAGES = ['index', 'about', 'sources', 'accessibility', 'privacy'];
+export const PAGES = ['index', 'solar-system', 'about', 'sources', 'accessibility', 'privacy'];
 
 /** Uses the copy of Chrome already on the computer, so there is no browser to download. */
 export function useBrowser() {
   let browser: Browser;
-  beforeAll(async () => { browser = await chromium.launch({ channel: 'chrome' }); });
+  beforeAll(async () => { browser = await chromium.launch({
+      channel: 'chrome',
+      args: ['--enable-unsafe-swiftshader'], // lets 3D be drawn in software where there is no graphics card, as on GitHub
+    }); });
   afterAll(async () => { await browser?.close(); });
   const baseUrl = inject('baseUrl');
 
@@ -26,4 +30,16 @@ export function useBrowser() {
       await context.close();
     }
   };
+}
+
+const axeSource = readFileSync('node_modules/axe-core/axe.min.js', 'utf8');
+
+/** Every accessibility problem axe-core finds in the page as it stands. */
+export async function violations(page: Page): Promise<string[]> {
+  await page.evaluate(axeSource);
+  return page.evaluate(async () => {
+    const axe = (window as unknown as { axe: { run: (o: object) => Promise<{ violations: { id: string; nodes: { html: string }[] }[] }> } }).axe;
+    const result = await axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] });
+    return result.violations.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.html.slice(0, 160)).join(' | ')}`);
+  });
 }

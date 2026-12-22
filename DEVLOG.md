@@ -1,5 +1,35 @@
 # Development log
 
+## 21 December 2026: Stage 5 begins, the solar system
+
+**Built**
+- A 3D solar system with real positions for any date from 1800 to 2049, a true and a visible scale, and a flat 2D map with the same information.
+- A panel for each world: numbers, composition, where that mix was made, and history with sources.
+- Links both ways between planets and the periodic table.
+- An explanation of Kepler's equation with a worked example that follows the chosen world and date.
+
+**Learned**
+- Kepler's equation cannot be rearranged for E, but Newton's method solves it in at most 5 steps for every orbit here.
+- An overlap test caught Venus and Earth touching at visible scale. Planets are now drawn smaller.
+- Long straight pieces of an orbit vanished in close-ups, because one end was behind the camera. Packing the points closely around the planet fixed it.
+- From close by, the visible edge of a ball is wider than radius / distance. The labels now use radius / √(distance² − radius²).
+- Heavier elements are about 1.9% of the Sun's surface by mass. My first note said 1.4%, and a test now checks it.
+
+**Decisions**
+- Built out of order at the owner's request: the brief puts Stage 1 next.
+- Dwarf planets are included with a fixed orbit, and the page states their error.
+- Ceres and Pluto get no percentages, because no reliable ones were found.
+- KaTeX runs only while building and produces MathML, so no KaTeX fonts or inline styles are needed.
+
+**Checks**
+- 112 tests pass. axe-core reports nothing on any page, in either view, at desktop and phone widths.
+- Lighthouse, run locally on all six pages: 100 for accessibility, best practices and SEO everywhere. Performance is 97 on the solar system page and 100 on the others. It was 69 at first: 3D now starts only when the view is on screen, and pages no longer jump as they load.
+- Playing runs at 60 frames a second on the development computer.
+- The archived copy of Johnson's chart refused the automated link check (HTTP 429, too many requests). Every other link opened.
+
+**Not done from the brief's Stage 5**
+- How dust gathers into worlds, habitable zones, the chemistry relevant to life, and the origin of life as an open question.
+
 ## 21 December 2026: Stage 4, the periodic table of origins
 
 **Built**
@@ -25,4 +55,4 @@
 - The first deployment failed because Pages was not yet enabled for the repository; the tests themselves passed on GitHub.
 
 **Next**
-- Stage 1, the first elements.
+- Finish Stage 5 (dust to planets, habitable zones, life as an open question), or Stage 1, the first elements.

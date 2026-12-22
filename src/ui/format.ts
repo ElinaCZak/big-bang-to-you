@@ -2,10 +2,10 @@ const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const superscript = (n: number): string =>
   String(n).replace('-', '⁻').replace(/\d/g, (d) => SUPERSCRIPT[Number(d)] ?? d);
 
-/** 6.022e23 -> "6.0 × 10²³". Two significant figures, matching the body data. */
-export function scientific(value: number): string {
+/** 6.022e23 -> "6.0 × 10²³". Two significant figures by default, matching the body data. */
+export function scientific(value: number, decimals = 1): string {
   if (value === 0) return '0';
-  const [mantissa = '', exponent = '0'] = value.toExponential(1).split('e');
+  const [mantissa = '', exponent = '0'] = value.toExponential(decimals).split('e');
   return `${mantissa} × 10${superscript(Number(exponent))}`;
 }
 
@@ -33,3 +33,5 @@ export function wholePercent(rounded: number, exact: number): string {
   if (rounded === 100 && exact < 100) return 'over 99%';
   return `${rounded}%`;
 }
+
+export const oneDecimal = (v: number): string => (v === 0 ? 'under 0.1%' : `${v.toFixed(1)}%`);

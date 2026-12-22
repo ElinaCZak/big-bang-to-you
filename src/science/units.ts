@@ -22,3 +22,11 @@ export function atomsToGrams(atoms: number, atomicWeight: number): number {
 export const SECONDS_PER_YEAR = 365.25 * 86_400;
 export const yearsToSeconds = (years: number): number => years * SECONDS_PER_YEAR;
 export const secondsToYears = (seconds: number): number => seconds / SECONDS_PER_YEAR;
+
+/** Kilometres in one astronomical unit. Exact by definition since 2012 (source: jplAu). */
+export const KM_PER_AU = 149_597_870.7;
+export const auToKm = (au: number): number => au * KM_PER_AU;
+export const kmToAu = (km: number): number => km / KM_PER_AU;
+
+export const celsiusToKelvin = (c: number): number => c + 273.15;
+export const kelvinToCelsius = (k: number): number => k - 273.15;
