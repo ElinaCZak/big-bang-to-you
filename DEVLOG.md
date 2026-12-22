@@ -19,8 +19,9 @@
 - KaTeX is not used yet: this stage has one short formula, which plain text shows well.
 - axe-core and Lightning CSS (inside Vite) use the MPL 2.0 licence, which is not on the brief's list. Both are development tools and are not shipped.
 
-**Before publishing**
-- Look over the page, then create the GitHub repository and turn on Pages (source: GitHub Actions).
+**Checks before release**
+- 55 tests pass. axe-core reports nothing on any page.
+- Lighthouse, run locally on all five pages: 100 for performance, accessibility, best practices and SEO.
 
 **Next**
 - Stage 1, the first elements.

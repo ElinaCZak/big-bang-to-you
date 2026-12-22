@@ -1,5 +1,7 @@
 # From the Big Bang to You
 
+**Live site: https://elinaczak.github.io/big-bang-to-you/**
+
 Where the atoms in a human body were made. This repository holds the first finished part: **the periodic table of origins**.
 
 - Each of the 118 elements is filled in proportion to the processes that made it: the Big Bang, cosmic ray collisions, dying low-mass stars, exploding massive stars, exploding white dwarfs and merging neutron stars.
@@ -19,6 +21,10 @@ npm test               # type check, build, and run every test
 npm run check:links    # open every source link
 npm run check:release  # is it ready to publish?
 ```
+
+## Deployment
+
+Every push to `main` runs `.github/workflows/site.yml`: type check, build, all tests in Chrome, then publication to GitHub Pages. If any test fails, nothing is published.
 
 ## The mathematics
 
