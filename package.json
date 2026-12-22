@@ -1,0 +1,27 @@
+{
+  "name": "big-bang-to-you",
+  "private": true,
+  "version": "0.1.0",
+  "description": "From the Big Bang to You: an interactive explorer of where the atoms in a human body were made.",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "npm run build && vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:browser": "vitest run --project browser",
+    "check:links": "node scripts/check-links.mjs",
+    "check:release": "node scripts/check-release.mjs"
+  }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<!--head-->
+<title>The periodic table of origins | From the Big Bang to You</title>
+<meta name="description" content="Every element coloured by where it was made, and how much of it is in a human body.">
+<script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main" class="home" tabindex="-1">
+<div class="intro">
+<h1>The periodic table of origins</h1>
+<p class="lead">The hydrogen in your body dates from the first minutes of the universe. Almost everything else in you was made later, by stars. This table shows where each element came from.</p>
+</div>
+
+<section aria-labelledby="table-title">
+<div class="section-head">
+<h2 id="table-title">Where each element was made</h2>
+<button type="button" id="view-toggle">Show as data table</button>
+</div>
+<p>Each square is filled in proportion to the processes that made that element in our solar system. Choose an element to read its story, or choose a process below to pick out what it made.</p>
+<div class="data-note" id="data-note">
+<h3>About these percentages</h3>
+<p>They are approximate. The astronomer Jennifer Johnson drew each share as a coloured area in <a href="https://web.archive.org/web/20201111203251/http://www.astronomy.ohio-state.edu/~jaj/nucleo/">her chart</a>, without giving numbers, so we recovered the percentages by measuring those areas. For all 84 elements with shares, our reading agrees with an <a href="https://commons.wikimedia.org/wiki/File:Nucleosynthesis_periodic_table.svg">independent reading of the same chart</a> to within about 1.3 percentage points. That checks only how well we read the chart. The science behind it is less certain, as <a href="./about.html">About and limitations</a> explains.</p>
+</div>
+<ul id="legend" class="legend" aria-label="Processes: choose one to highlight its elements"></ul>
+<p id="filter-status" class="fine" role="status"></p>
+<div id="chart-view">
+<p id="table-help" class="fine">Keyboard: arrow keys move between elements, Enter selects.</p>
+<div class="explorer">
+<div class="table-scroll"><div id="table-mount"></div></div>
+<section id="detail" class="detail" aria-labelledby="detail-title"></section>
+<div id="notes"></div>
+</div>
+<p id="announcer" class="visually-hidden" role="status"></p>
+<details>
+<summary>Describe this chart in words</summary>
+<p>The chart is a standard periodic table. Hydrogen and helium, at the top corners, come almost entirely from the Big Bang. Beryllium and boron come from cosmic ray collisions, and lithium has three sources. Carbon and nitrogen come mostly from dying low-mass stars. From oxygen to rubidium, exploding massive stars dominate, except around iron, where exploding white dwarfs made more than half. Below that, the heavy elements are split between dying low-mass stars and rapid neutron capture, which the chart assigns to merging neutron stars. A few elements exist on Earth mainly through radioactive decay, and those beyond plutonium are made by people.</p>
+</details>
+</div>
+<div id="list-view" class="table-wrap" tabindex="0" role="region" aria-label="All elements as a data table" hidden></div>
+</section>
+
+<section aria-labelledby="body-title">
+<h2 id="body-title">Your body, by origin</h2>
+<p>About <strong id="hydrogen-atoms" class="num"></strong> of the atoms in a body are hydrogen, so most of your atoms date from the Big Bang. But hydrogen is the lightest element, so those atoms are only about <strong id="hydrogen-mass" class="num"></strong> of your mass. Most of your mass is oxygen and carbon, made in stars.</p>
+<div class="bars">
+<h3>Counting atoms</h3><div id="bar-atoms"></div>
+<h3>Counting mass</h3><div id="bar-mass"></div>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Body by origin"><table id="body-origins"></table></div>
+<details>
+<summary>How this is calculated</summary>
+<p>To turn grams into a number of atoms, divide by the atomic weight and multiply by the Avogadro constant: <span class="num">N = (m / M) × 6.022 × 10²³</span>.</p>
+<p>Then, for each element, multiply its share of the body by the share of that element made by each process, and add up the results. Elements for which the source gives only an upper limit are left out; together they are under 0.1 g.</p>
+<p class="status status-simplified">Simplified here</p>
+<p>This assumes that the atoms in a body are a fair sample of the solar system’s supply of each element. The carbon and iron shares are uncertain by more than the decimal place suggests: a second model gives low-mass stars 49% of carbon, where this chart gives them about 76%.</p>
+</details>
+<details>
+<summary>Every element in the body, with numbers</summary>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Elements in the body"><table id="body-elements"></table></div>
+</details>
+<p class="cite">Sources: <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook138.pdf">Medical Physics Data Book, table XIV.B</a>; <a href="https://web.archive.org/web/20201111203251/http://www.astronomy.ohio-state.edu/~jaj/nucleo/">Johnson’s chart</a>; <a href="https://ciaaw.org/abridged-atomic-weights.htm">atomic weights</a>; <a href="https://arxiv.org/abs/2008.04660">Kobayashi and others 2020</a></p>
+</section>
+
+<section aria-labelledby="time-title">
+<h2 id="time-title">When it happened</h2>
+<div class="timeline" aria-hidden="true">
+<div class="timeline-made"></div><div class="timeline-after"></div>
+</div>
+<ol class="timeline-labels">
+<li><strong class="num">0</strong> The Big Bang. Hydrogen, helium and a trace of lithium form within about three minutes.</li>
+<li><strong class="num">0 to 9.2 billion years</strong> Stars live, die and merge, and enrich the gas between them.</li>
+<li><strong class="num">9.2 billion years</strong> The Sun and planets form from that gas, 4.6 billion years ago.</li>
+<li><strong class="num">13.8 billion years</strong> Now.</li>
+</ol>
+<p>The bar is drawn to scale, but the first three minutes cannot be shown on it. If the bar were one metre long, they would take up about 0.4 millionths of a billionth of a metre.</p>
+<p class="cite">Sources: <a href="https://arxiv.org/abs/2008.04660">Kobayashi and others 2020</a>; <a href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf">Particle Data Group, Big Bang Nucleosynthesis</a></p>
+</section>
+
+<section aria-labelledby="sure-title">
+<h2 id="sure-title">How sure are we?</h2>
+<dl class="certainty">
+<div><dt>Well established</dt><dd>The Big Bang made hydrogen and helium. Stars made nearly all the heavier elements in your body. Low-mass stars, massive stars and exploding white dwarfs all contribute.</dd></div>
+<div><dt>Debated</dt><dd>Where rapid neutron capture happens, and so where most gold comes from. Why old stars hold less lithium than expected. What sets off an exploding white dwarf.</dd></div>
+<div><dt>Simplified here</dt><dd>One percentage per process hides real uncertainty. Two careful studies can differ by tens of points, as they do for carbon and fluorine.</dd></div>
+</dl>
+<p class="cite">Sources: <a href="https://doi.org/10.1098/rsta.2019.0301">Johnson, Fields and Thompson 2020</a>; <a href="https://arxiv.org/abs/2008.04660">Kobayashi and others 2020</a>; <a href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf">Particle Data Group</a></p>
+</section>
+</main>
+<!--footer-->
+</body>
+</html>

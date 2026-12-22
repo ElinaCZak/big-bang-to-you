@@ -1,0 +1,329 @@
+{
+ "licence": "CC BY-SA 4.0. Adapted from \"Origin of the Elements in the Solar System\" by Jennifer Johnson.",
+ "method": "Approximate percentages, recovered by measuring the coloured areas in the chart (scripts/measure-origins.mjs). The chart itself gives no numbers.",
+ "accuracy": "Agrees with an independent reading of the same chart (https://commons.wikimedia.org/wiki/File:Nucleosynthesis_periodic_table.svg) to within about 1.3 percentage points for all 84 elements. This is the error in reading the chart, not the uncertainty of the science.",
+ "sha256": "b8e67cb7102714954c76e96d0698347457814c51f3f64e96c8eb5a97fdafcb89",
+ "origins": {
+  "1": {
+   "bigBang": 100
+  },
+  "2": {
+   "bigBang": 91.4,
+   "massiveStar": 4.9,
+   "lowMassStar": 3.7
+  },
+  "3": {
+   "lowMassStar": 63.1,
+   "bigBang": 23.2,
+   "cosmicRay": 13.7
+  },
+  "4": {
+   "cosmicRay": 100
+  },
+  "5": {
+   "cosmicRay": 100
+  },
+  "6": {
+   "lowMassStar": 75.7,
+   "massiveStar": 24.3
+  },
+  "7": {
+   "lowMassStar": 75.2,
+   "massiveStar": 24.8
+  },
+  "8": {
+   "massiveStar": 100
+  },
+  "9": {
+   "massiveStar": 100
+  },
+  "10": {
+   "massiveStar": 100
+  },
+  "11": {
+   "massiveStar": 100
+  },
+  "12": {
+   "massiveStar": 99.3,
+   "whiteDwarf": 0.7
+  },
+  "13": {
+   "massiveStar": 99.7,
+   "whiteDwarf": 0.3
+  },
+  "14": {
+   "massiveStar": 70.3,
+   "whiteDwarf": 29.7
+  },
+  "15": {
+   "massiveStar": 97.5,
+   "whiteDwarf": 2.5
+  },
+  "16": {
+   "massiveStar": 58.3,
+   "whiteDwarf": 41.7
+  },
+  "17": {
+   "massiveStar": 84.6,
+   "whiteDwarf": 15.4
+  },
+  "18": {
+   "massiveStar": 55.9,
+   "whiteDwarf": 44.1
+  },
+  "19": {
+   "massiveStar": 83.2,
+   "whiteDwarf": 16.8
+  },
+  "20": {
+   "massiveStar": 51.6,
+   "whiteDwarf": 48.4
+  },
+  "21": {
+   "massiveStar": 82.7,
+   "whiteDwarf": 17.3
+  },
+  "22": {
+   "whiteDwarf": 64.9,
+   "massiveStar": 35.1
+  },
+  "23": {
+   "whiteDwarf": 75,
+   "massiveStar": 25
+  },
+  "24": {
+   "whiteDwarf": 76.5,
+   "massiveStar": 23.5
+  },
+  "25": {
+   "whiteDwarf": 83.2,
+   "massiveStar": 16.8
+  },
+  "26": {
+   "whiteDwarf": 64.4,
+   "massiveStar": 35.6
+  },
+  "27": {
+   "whiteDwarf": 67.1,
+   "massiveStar": 32.9
+  },
+  "28": {
+   "whiteDwarf": 70.1,
+   "massiveStar": 29.9
+  },
+  "29": {
+   "whiteDwarf": 57.4,
+   "massiveStar": 42.6
+  },
+  "30": {
+   "whiteDwarf": 54.1,
+   "massiveStar": 45.9
+  },
+  "31": {
+   "massiveStar": 100
+  },
+  "32": {
+   "massiveStar": 100
+  },
+  "33": {
+   "massiveStar": 100
+  },
+  "34": {
+   "massiveStar": 100
+  },
+  "35": {
+   "massiveStar": 100
+  },
+  "36": {
+   "massiveStar": 100
+  },
+  "37": {
+   "massiveStar": 100
+  },
+  "38": {
+   "lowMassStar": 86.7,
+   "massiveStar": 13.3
+  },
+  "39": {
+   "lowMassStar": 92,
+   "massiveStar": 8
+  },
+  "40": {
+   "lowMassStar": 83.4,
+   "massiveStar": 16.6
+  },
+  "41": {
+   "lowMassStar": 86.2,
+   "neutronStar": 13.8
+  },
+  "42": {
+   "lowMassStar": 62,
+   "neutronStar": 38
+  },
+  "44": {
+   "neutronStar": 68.4,
+   "lowMassStar": 31.6
+  },
+  "45": {
+   "neutronStar": 87.2,
+   "lowMassStar": 12.8
+  },
+  "46": {
+   "neutronStar": 56.1,
+   "lowMassStar": 43.9
+  },
+  "47": {
+   "neutronStar": 81.3,
+   "lowMassStar": 18.7
+  },
+  "48": {
+   "lowMassStar": 51.2,
+   "neutronStar": 48.8
+  },
+  "49": {
+   "neutronStar": 64.5,
+   "lowMassStar": 35.5
+  },
+  "50": {
+   "lowMassStar": 69.3,
+   "neutronStar": 30.7
+  },
+  "51": {
+   "neutronStar": 74.6,
+   "lowMassStar": 25.4
+  },
+  "52": {
+   "lowMassStar": 57.1,
+   "neutronStar": 42.9
+  },
+  "53": {
+   "neutronStar": 95.6,
+   "lowMassStar": 4.4
+  },
+  "54": {
+   "neutronStar": 83.4,
+   "lowMassStar": 16.6
+  },
+  "55": {
+   "neutronStar": 85.4,
+   "lowMassStar": 14.6
+  },
+  "56": {
+   "lowMassStar": 81.2,
+   "neutronStar": 18.8
+  },
+  "57": {
+   "lowMassStar": 60.7,
+   "neutronStar": 39.3
+  },
+  "58": {
+   "lowMassStar": 75.4,
+   "neutronStar": 24.6
+  },
+  "59": {
+   "neutronStar": 52.9,
+   "lowMassStar": 47.1
+  },
+  "60": {
+   "lowMassStar": 58.7,
+   "neutronStar": 41.3
+  },
+  "62": {
+   "neutronStar": 71.4,
+   "lowMassStar": 28.6
+  },
+  "63": {
+   "neutronStar": 95.3,
+   "lowMassStar": 4.7
+  },
+  "64": {
+   "neutronStar": 85.4,
+   "lowMassStar": 14.6
+  },
+  "65": {
+   "neutronStar": 93.4,
+   "lowMassStar": 6.6
+  },
+  "66": {
+   "neutronStar": 86.1,
+   "lowMassStar": 13.9
+  },
+  "67": {
+   "neutronStar": 92.8,
+   "lowMassStar": 7.2
+  },
+  "68": {
+   "neutronStar": 84,
+   "lowMassStar": 16
+  },
+  "69": {
+   "neutronStar": 87.6,
+   "lowMassStar": 12.4
+  },
+  "70": {
+   "neutronStar": 67.8,
+   "lowMassStar": 32.2
+  },
+  "71": {
+   "neutronStar": 80.4,
+   "lowMassStar": 19.6
+  },
+  "72": {
+   "lowMassStar": 54.6,
+   "neutronStar": 45.4
+  },
+  "73": {
+   "neutronStar": 58.7,
+   "lowMassStar": 41.3
+  },
+  "74": {
+   "lowMassStar": 56.3,
+   "neutronStar": 43.7
+  },
+  "75": {
+   "neutronStar": 91.9,
+   "lowMassStar": 8.1
+  },
+  "76": {
+   "neutronStar": 91,
+   "lowMassStar": 9
+  },
+  "77": {
+   "neutronStar": 98.8,
+   "lowMassStar": 1.2
+  },
+  "78": {
+   "neutronStar": 95.2,
+   "lowMassStar": 4.8
+  },
+  "79": {
+   "neutronStar": 94.2,
+   "lowMassStar": 5.8
+  },
+  "80": {
+   "lowMassStar": 62,
+   "neutronStar": 38
+  },
+  "81": {
+   "lowMassStar": 77.1,
+   "neutronStar": 22.9
+  },
+  "82": {
+   "neutronStar": 52.6,
+   "lowMassStar": 47.4
+  },
+  "83": {
+   "neutronStar": 99.6,
+   "lowMassStar": 0.4
+  },
+  "90": {
+   "neutronStar": 100
+  },
+  "92": {
+   "neutronStar": 100
+  },
+  "94": {
+   "neutronStar": 100
+  }
+ }
+}
