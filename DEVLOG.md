@@ -1,5 +1,15 @@
 # Development log
 
+## 22 December 2026: Stage 2 released
+
+- Stages 2, 4 and 5 are live together.
+- All checks were repeated before release: 168 tests, axe-core on all seven pages, and Lighthouse on all seven. Accessibility, best practices and SEO are 100 everywhere.
+- Lighthouse performance varies between runs: 93 to 98 on the stars page, 94 to 98 on the solar system page, and 100 on the other five.
+- The archived copy of Johnson's chart still refuses the automated link check (HTTP 429). The other 68 links opened.
+
+**Next**
+- Stage 1, the first elements. After that: Stage 3, the scattering; the rest of Stage 5; and Stage 6, are we alone.
+
 ## 22 December 2026: Stage 2, stars as furnaces
 
 **Built**
@@ -8,7 +18,7 @@
 - Links both ways between stars and the periodic table.
 
 **Learned**
-- A star of 20 solar masses burns its hydrogen about a thousand times faster than the Sun, because brightness rises much faster than mass.
+- A star of 20 solar masses runs out of hydrogen about a thousand times sooner than the Sun, because brightness rises much faster than mass.
 - Of all the energy between hydrogen and iron, 80% comes from the first step. That is one reason why the later stages are so short. The other is that neutrinos carry most of the energy away.
 - The textbook estimate, mass divided by brightness, is about three times too short at 20 solar masses. Heavy stars have stirred centres and can use more of their hydrogen.
 - There is no single mass above which stars become black holes. In recent models, stars that explode and stars that fail are mixed together.
@@ -22,7 +32,7 @@
 
 **Checks**
 - 168 tests pass. axe-core reports nothing on the new page, including with a very light star and with an error showing, at desktop and phone widths.
-- Lighthouse, run locally on all seven pages: 100 for accessibility, best practices and SEO everywhere. Performance is 98 on the stars and solar system pages and 100 on the others.
+- Lighthouse, run locally on all seven pages: 100 for accessibility, best practices and SEO everywhere. Performance was 98 on the stars and solar system pages in the best run and 100 on the others.
 - Every source link opened except the archived copy of Johnson's chart, which again refused the automated check (HTTP 429).
 
 ## 21 December 2026: Stage 5 released

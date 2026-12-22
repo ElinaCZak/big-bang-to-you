@@ -4,13 +4,13 @@
 
 Where the atoms in a human body were made, and where else those elements ended up. Three parts are finished.
 
-**The periodic table of origins**
+**[The periodic table of origins](https://elinaczak.github.io/big-bang-to-you/)**
 
 - Each of the 118 elements is filled in proportion to the processes that made it: the Big Bang, cosmic ray collisions, dying low-mass stars, exploding massive stars, exploding white dwarfs and merging neutron stars.
 - Choosing an element shows its story, how firmly it is known, how much of it is in a 70 kg body, and the source of each claim.
 - A second chart combines the two datasets. About 62% of the atoms in a body date from the Big Bang, but only about 10% of its mass.
 
-**Stars as furnaces**
+**[Stars as furnaces](https://elinaczak.github.io/big-bang-to-you/stars.html)**
 
 - Choose the masses of two stars, from 0.1 to 100 solar masses, and compare how long they live, how bright they are, what they make and how they end. If the Sun's hydrogen lasted one year, that of a star of 20 solar masses would be gone in about 8 hours.
 - The fusion steps in plain language, then the energy of eight reactions worked out step by step with E = mc².
@@ -18,7 +18,7 @@ Where the atoms in a human body were made, and where else those elements ended u
 - A labelled cross-section of a massive star just before its core collapses.
 - Every element a star makes links to its origin on the periodic table.
 
-**The solar system**
+**[The solar system](https://elinaczak.github.io/big-bang-to-you/solar-system.html)**
 
 - The Sun, eight planets, Ceres and Pluto in 3D, where they really are on any date from 1800 to 2049.
 - A switch between true scale, where the planets nearly vanish, and visible scale, which is labelled as not real.
