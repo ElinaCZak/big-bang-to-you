@@ -41,7 +41,7 @@ Every push to `main` runs `.github/workflows/site.yml`: type check, build, all t
 
 **The body by origin.** For each process, sum over elements (share of the body in that element) × (share of that element from that process). This is a matrix whose rows each add to 1, applied to a vector of body fractions. The code is in `src/science/composition.ts`.
 
-**Where a planet is.** An orbit is an ellipse with the Sun at a focus. The mean anomaly M grows evenly with time; the eccentric anomaly E gives the place on the ellipse. Kepler's equation, M = E − e sin E, has no closed solution for E, so `src/science/orbit.ts` uses Newton's method: E ← E − (E − e sin E − M) / (1 − e cos E). Three rotations, Rz(Ω) Rx(i) Rz(ω), then place the orbit in space. Tests compare every planet with JPL Horizons on six dates from 1801 to 2049; the largest error allowed is a quarter of a degree.
+**Where a planet is.** An orbit is an ellipse with the Sun at a focus. The mean anomaly M grows evenly with time; the eccentric anomaly E gives the place on the ellipse. Kepler's equation, M = E − e sin E, has no closed solution for E, so `src/science/orbit.ts` uses Newton's method: E ← E − (E − e sin E − M) / (1 − e cos E). Three rotations, Rz(Ω) Rx(i) Rz(ω), then place the orbit in space. The next section shows how well this works.
 
 **Drawing across a huge range.** At true scale a planet is up to a million times smaller than the view that holds its orbit, more than a graphics card's 7 digits can manage. The view subtracts the position at its centre in 16-digit arithmetic first, and stores depth as a logarithm. See `src/ui/solar/view3d.ts`.
 
@@ -50,6 +50,36 @@ Every push to `main` runs `.github/workflows/site.yml`: type check, build, all t
 **Percentages that add to 100.** Rounding shares separately can give 99 or 101. `src/science/rounding.ts` uses the largest-remainder method.
 
 **Reading a chart as data.** Johnson's chart shows shares as areas and gives no numbers. `scripts/measure-origins.mjs` counts pixels of each colour. The result matches an independent reading by the Wikimedia user Cmglee to within 1.3 percentage points for all 84 elements.
+
+## Checking the orbits
+
+These checks run on every push, in `tests/unit/orbit.test.ts`.
+
+**The Kepler solver**
+- For ten ellipses, from a circle (e = 0) to e = 0.999, and 629 values of M around each, the answer put back into M = E − e sin E matches to within 10⁻¹⁰ radians.
+- For the orbits shown on the site it needs at most 5 steps, counting the last one, which only confirms the answer.
+- A circle gives E = M, and values of e that do not describe an ellipse are refused.
+
+**Positions compared with NASA JPL**
+
+[JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) is the Jet Propulsion Laboratory's precise system for positions in the solar system. The tests compare our Sun-centred positions with its answers on six dates: 2 January 1801, 1 January 1900, 21 July 1969, 1 January 2000, 22 December 2026 and 1 January 2049. The Horizons values are saved in `tests/fixtures/horizons.json`, so the tests need no network.
+
+| World | Largest error in direction | Largest error in distance | Test limit for direction |
+|---|---|---|---|
+| Mercury | 0.004° | 0.003% | 0.01° |
+| Venus | 0.007° | 0.004% | 0.01° |
+| Earth (Earth–Moon balance point) | 0.003° | 0.002% | 0.01° |
+| Mars | 0.011° | 0.011% | 0.03° |
+| Jupiter | 0.11° | 0.05% | 0.15° |
+| Saturn | 0.16° | 0.13% | 0.25° |
+| Uranus | 0.02° | 0.06% | 0.05° |
+| Neptune | 0.015° | 0.02% | 0.02° |
+| Ceres | 8.0° in 1801; 1.4° from 1969 on | 1.7% | 9°; 2° from 1969 on |
+| Pluto | 1.5° in 1801; 0.2° from 1969 on | 0.6% | 9°; 2° from 1969 on |
+
+The planets use [JPL's approximate elements](https://ssd.jpl.nasa.gov/planets/approx_pos.html), which are valid from 1800 to 2050. Ceres and Pluto use one fixed ellipse taken from Horizons for 22 December 2026, so they match on that date by construction and drift away from it.
+
+**Orbital periods.** The planets' periods, worked out from their orbital elements, match JPL's published periods to within 0.01%. Ceres is within 0.2% and Pluto within 0.5%. Kepler's third law, P² = a³, gives every period to within 0.5%.
 
 ## Accessibility
 

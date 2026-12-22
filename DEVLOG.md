@@ -1,5 +1,11 @@
 # Development log
 
+## 21 December 2026: Stage 5 released
+
+- The README now documents the Kepler solver tests and the comparison with JPL Horizons, with the measured error for each world. The largest error for a planet is Saturn's, 0.16 degrees.
+- All checks were repeated before release: 112 tests, axe-core on every page, and Lighthouse on all six pages, with the same results as below.
+- The solar system is released as Stage 5. The parts of the brief's Stage 5 that it leaves out are listed in the next entry.
+
 ## 21 December 2026: Stage 5 begins, the solar system
 
 **Built**
